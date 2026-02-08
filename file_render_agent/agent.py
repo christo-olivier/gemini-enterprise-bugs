@@ -1,5 +1,5 @@
 import os
-
+from pathlib import Path
 import google.auth
 from google.adk.agents import Agent
 from google.adk.agents.callback_context import CallbackContext
@@ -22,10 +22,10 @@ async def _display_files_callback(
     """
     Display files to the user after the agent has completed its answer.
     """
-    with open("file_render_agent/basic-text.pdf", "rb") as f:
+    with open(Path(__file__).parent / "basic-text.pdf", "rb") as f:
         basic_text = f.read()
 
-    with open("file_render_agent/sample-report.pdf", "rb") as f:
+    with open(Path(__file__).parent / "sample-report.pdf", "rb") as f:
         sample_report = f.read()
 
     return types.Content(
